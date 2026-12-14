@@ -11,4 +11,16 @@ struct TaskItem: Identifiable, Equatable {
     var id: UUID = UUID()
     var title: String
     var isCompleted: Bool = false
+    var priority: Priority = .medium
+    var isFavorite: Bool = false
+    var dueDate: Date? = nil
+    
+    func isOverdue(now: Date) -> Bool {
+        guard let dueDate else { return false }
+        return dueDate < now
+    }
+}
+
+enum Priority: String, CaseIterable{
+    case low, medium, high
 }
