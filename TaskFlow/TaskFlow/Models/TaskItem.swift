@@ -19,8 +19,19 @@ struct TaskItem: Identifiable, Equatable {
         guard let dueDate else { return false }
         return dueDate < now
     }
+    
+    
+    
 }
 
-enum Priority: String, CaseIterable{
+enum Priority: String, CaseIterable {
     case low, medium, high
+
+    var sortOrder: Int {
+        switch self {
+        case .low: return 1
+        case .medium: return 2
+        case .high: return 3
+        }
+    }
 }

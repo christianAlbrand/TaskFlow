@@ -74,14 +74,7 @@ class TaskListViewModel: ObservableObject {
     }
     
     var tasksSortedByPriority: [TaskItem] {
-        let order: [Priority] = [.high, .medium, .low]
-        
-        return tasks.sorted{
-            guard let i = order.firstIndex(of: $0.priority),
-                   let j = order.firstIndex(of: $1.priority)
-                    else { return false}
-            return i < j
-        }
+        tasks.sorted { $0.priority.sortOrder > $1.priority.sortOrder }
     }
     
     func toggleFavorite(id: UUID) {
@@ -91,6 +84,14 @@ class TaskListViewModel: ObservableObject {
     
     var favoriteTask: [TaskItem] {
         tasks.filter {$0.isFavorite}
+    }
+    
+    func updatePriority(id: UUID, priority: Priority) {
+        guard let index = tasks.firstIndex(where: { $0.id == id }) else {
+            return
+        }
+
+        tasks[index].priority = priority
     }
     
 }

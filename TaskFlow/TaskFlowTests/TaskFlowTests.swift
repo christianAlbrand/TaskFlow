@@ -176,6 +176,15 @@ final class TaskFlowTests: XCTestCase {
         XCTAssertTrue(viewModel.tasks[0].isFavorite, "true")
     }
     
+    func test_toggleFavoriteTwice_setsIsFavoriteFalse(){
+        viewModel.addTask(title: "task A")
+        let taskId = viewModel.tasks[0].id
+        viewModel.toggleFavorite(id: taskId)
+        viewModel.toggleFavorite(id: taskId)
+        XCTAssertFalse(viewModel.tasks[0].isFavorite, "false")
+    }
+    
+    
     func test_favoritetasks_returnsOnlyFavorites(){
         viewModel.addTask(title: "task A")
         viewModel.addTask(title: "task B")
@@ -187,6 +196,20 @@ final class TaskFlowTests: XCTestCase {
         XCTAssertEqual(viewModel.favoriteTask.first?.title, "task B")
 
     }
+    
+    func test_updatePriority_changesTaskPriority() {
+        // Arrange
+        viewModel.addTask(title: "Task A")
+        let taskId = viewModel.tasks[0].id
+
+        // Act
+        viewModel.updatePriority(id: taskId, priority: .low)
+
+        // Assert
+        XCTAssertEqual(viewModel.tasks[0].priority, .low)
+    }
+    
+    
     
     func test_loadTasks_returnStubbedTasks(){
         let viewModel = TaskListViewModel(service: StubTaskService())
